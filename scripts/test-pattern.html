@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><title>轻截 · 采集验收画面</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#141622;color:#f7f6ff;font-family:system-ui,sans-serif}
+main{height:100%;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#353054,transparent 65%)}
+h1{font-size:50px;margin:0 0 12px;letter-spacing:8px}p{color:#b9b5ce;font-size:18px}#clock{font:22px ui-monospace,monospace;color:#b7a7ff}
+.tiles{display:flex;gap:18px;margin:32px auto}.tile{width:100px;height:100px;border-radius:20px;display:grid;place-items:center;color:#10111c;font-size:24px;font-weight:700}.tile:nth-child(1){background:#b9a8ff}.tile:nth-child(2){background:#96e5ca}.tile:nth-child(3){background:#ffd8a2}.tile:nth-child(4){background:#ff9dbb}
+.track{width:500px;height:8px;border-radius:8px;background:#fff1;margin:24px auto;position:relative}.ball{position:absolute;top:-8px;width:24px;height:24px;border-radius:50%;background:#b9a8ff;animation:move 2s linear infinite alternate}@keyframes move{from{left:0}to{left:476px}}
+.frame{position:fixed;inset:30px;border:1px solid #ffffff30;border-radius:24px;pointer-events:none}.tag{position:fixed;left:55px;top:55px;color:#a6a1be;font-size:13px;letter-spacing:2px}
+</style>
+<main><h1>轻截 · CAPTURE</h1><p>区域坐标 / 原始清晰度 / 动态视频</p><div class="tiles"><div class="tile">01</div><div class="tile">02</div><div class="tile">03</div><div class="tile">04</div></div><div class="track"><div class="ball"></div></div><div id="clock">00:00:00.000</div><p>此页仅用于本地采集验收 · 无个人信息</p></main><div class="frame"></div><div class="tag">QING CAPTURE / LOCAL TEST</div>
+<script>const start=performance.now();function frame(t){const ms=t-start;document.querySelector('#clock').textContent=new Date(ms).toISOString().slice(11,23);requestAnimationFrame(frame)}requestAnimationFrame(frame);</script>
+</html>
